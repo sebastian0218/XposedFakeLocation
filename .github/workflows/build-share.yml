@@ -2,8 +2,12 @@ name: Build APK (share-from-Google-Maps)
 
 # Manual build of the fork with the "share location from Google Maps" feature.
 # Signed with the keystore in secret KEYSTORE_BASE64, so every build installs over the previous one.
+# Each build is published as a GitHub Release so the APK can be downloaded from the GitHub app.
 on:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -43,3 +47,13 @@ jobs:
         with:
           name: XposedFakeLocation-${{ env.VERSION }}
           path: XposedFakeLocation-${{ env.VERSION }}.apk
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="tw-build-${{ github.run_number }}"
+          gh release create "$TAG" "XposedFakeLocation-$VERSION.apk" \
+            --target "${{ github.sha }}" \
+            --title "XposedFakeLocation $VERSION (build ${{ github.run_number }})" \
+            --notes "自訂版：支援從 Google 地圖分享位置。commit ${{ github.sha }}"
