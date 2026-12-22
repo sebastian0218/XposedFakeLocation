@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_resolving">Reading shared location…</string>
+    <string name="share_resolved">Location found: %1$s</string>
+    <string name="share_failed_no_link">No map link found in the shared text</string>
+    <string name="share_failed_network">Could not open the map link (check the network)</string>
+    <string name="share_failed_not_found">Could not find coordinates for this place</string>
+</resources>

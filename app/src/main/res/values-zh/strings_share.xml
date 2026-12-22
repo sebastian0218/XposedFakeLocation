@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_resolving">正在读取分享的位置…</string>
+    <string name="share_resolved">已找到位置：%1$s</string>
+    <string name="share_failed_no_link">分享内容里没有地图链接</string>
+    <string name="share_failed_network">无法打开地图链接（请检查网络）</string>
+    <string name="share_failed_not_found">找不到这个地点的坐标</string>
+</resources>

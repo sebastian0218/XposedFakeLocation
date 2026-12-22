@@ -77,6 +77,7 @@ import com.noobexon.xposedfakelocation.manager.ui.map.search.AddressSearchField
 import com.noobexon.xposedfakelocation.manager.ui.map.search.AddressSearchResults
 import com.noobexon.xposedfakelocation.manager.ui.map.search.AddressSearchViewModel
 import com.noobexon.xposedfakelocation.manager.ui.map.search.SearchPickAction
+import com.noobexon.xposedfakelocation.manager.share.SharedPlaceInbox
 import com.noobexon.xposedfakelocation.manager.ui.map.search.searchPickAction
 import com.noobexon.xposedfakelocation.manager.ui.navigation.Screen
 import kotlinx.coroutines.launch
@@ -153,6 +154,12 @@ fun MapScreen(
             }
             is SearchPickAction.MoveCamera -> mapViewModel.moveCamera(point)
         }
+    }
+
+    // A place shared from Google Maps: treat it exactly like picking a search result. (馬駿逸 & Claude)
+    val sharedPlace by SharedPlaceInbox.place.collectAsStateWithLifecycle()
+    LaunchedEffect(sharedPlace) {
+        if (sharedPlace != null) SharedPlaceInbox.consume()?.let(onPlacePicked)
     }
 
     BackHandler(enabled = drawerState.isOpen) {
